@@ -1,0 +1,109 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ post.title }} - KTK Designed Blog{% endblock %}
+
+{% block content %}
+<section class="section pt-32 pb-20">
+    <div class="container max-w-4xl mx-auto">
+        <!-- En-tête Article -->
+        <header class="mb-12 text-center">
+            <span class="text-meta text-accent-purple mb-4 block">{{ post.published_at|date("d/m/Y") }}</span>
+            <h1 class="title-section mb-6" style="font-size: clamp(2rem, 4vw, 3.5rem);">{{ post.title }}</h1>
+        </header>
+
+        <!-- Cover -->
+        {% if post.cover_image %}
+            <div class="mb-12 rounded-lg overflow-hidden glass-card p-2">
+                <img src="/{{ post.cover_image }}" alt="{{ post.title }}" class="w-full object-cover rounded" style="max-height: 60vh;">
+            </div>
+        {% endif %}
+
+        <!-- Contenu -->
+        <article class="prose prose-invert lg:prose-xl mx-auto">
+            {{ post.content|raw }}
+        </article>
+        
+        <!-- Navigation -->
+        <div class="mt-20 pt-8 border-t border-glass text-center">
+            <a href="/blog" class="btn btn-primary">
+                RETOUR AU JOURNAL
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+.pt-32 { padding-top: 8rem; }
+.pb-20 { padding-bottom: 5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-20 { margin-top: 5rem; }
+.pt-8 { padding-top: 2rem; }
+.max-w-4xl { max-width: 56rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.text-center { text-align: center; }
+.block { display: block; }
+.w-full { width: 100%; }
+.object-cover { object-fit: cover; }
+.rounded { border-radius: 0.25rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.overflow-hidden { overflow: hidden; }
+.glass-card { background: rgba(13, 21, 38, 0.6); backdrop-filter: blur(12px); border: 1px solid var(--color-border-glass); }
+.p-2 { padding: 0.5rem; }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+.border-glass { border-color: var(--color-border-glass); }
+
+/* Prose Styles (remplaçant Tailwind Typography) */
+.prose {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    font-size: 1.125rem;
+}
+.prose p {
+    margin-top: 1.5em;
+    margin-bottom: 1.5em;
+}
+.prose h2 {
+    color: var(--color-text-primary);
+    font-family: var(--font-section);
+    font-size: 1.875rem;
+    margin-top: 2em;
+    margin-bottom: 1em;
+}
+.prose h3 {
+    color: var(--color-text-primary);
+    font-size: 1.5rem;
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+}
+.prose a {
+    color: var(--color-accent-blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.prose blockquote {
+    border-left: 4px solid var(--color-accent-purple);
+    padding-left: 1.5em;
+    font-style: italic;
+    color: var(--color-text-primary);
+    background: rgba(139, 92, 246, 0.05);
+    padding: 1rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+}
+.prose ul {
+    list-style-type: disc;
+    padding-left: 1.5em;
+}
+.prose ol {
+    list-style-type: decimal;
+    padding-left: 1.5em;
+}
+.prose li {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+</style>
+{% endblock %}

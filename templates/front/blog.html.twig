@@ -1,0 +1,118 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Blog - KTK Designed{% endblock %}
+
+{% block content %}
+<section class="section pt-32">
+    <div class="container">
+        <h1 class="title-section mb-4 text-center">JOURNAL</h1>
+        <p class="text-lead text-center mx-auto mb-12">Réflexions sur le design graphique, l'impact visuel et l'esthétique futuriste.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in posts %}
+                <article class="glass-card flex flex-col h-full blog-card">
+                    <a href="/blog/{{ post.slug }}" class="block mb-4 overflow-hidden rounded">
+                        {% if post.cover_image %}
+                            <img src="/{{ post.cover_image }}" alt="{{ post.title }}" class="w-full aspect-video object-cover transition-transform duration-500 hover:scale-105">
+                        {% else %}
+                            <div class="w-full aspect-video bg-gray-900 flex items-center justify-center text-secondary">IMAGE_MISSING</div>
+                        {% endif %}
+                    </a>
+                    
+                    <div class="flex-grow">
+                        <span class="text-meta text-accent-purple mb-2 block">{{ post.published_at|date("d/m/Y") }}</span>
+                        <h2 class="text-xl font-bold mb-3 line-clamp-2">
+                            <a href="/blog/{{ post.slug }}" class="hover:text-accent-blue transition-colors">{{ post.title }}</a>
+                        </h2>
+                        <p class="text-secondary text-sm line-clamp-3">
+                            {{ post.content|striptags|slice(0, 150) }}...
+                        </p>
+                    </div>
+                    
+                    <div class="mt-6 pt-4 border-t border-glass">
+                        <a href="/blog/{{ post.slug }}" class="text-meta text-accent-cyan flex items-center gap-2 hover:text-white transition-colors">
+                            LIRE L'ARTICLE
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            {% else %}
+                <div class="col-span-full text-center py-12 glass-card">
+                    <svg class="mx-auto mb-4 text-secondary opacity-50" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <p class="text-secondary text-lg">Le journal est actuellement vide.<br>Les premiers articles arrivent bientôt.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+.pt-32 { padding-top: 8rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-6 { margin-top: 1.5rem; }
+.pt-4 { padding-top: 1rem; }
+.py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.gap-2 { gap: 0.5rem; }
+.gap-8 { gap: 2rem; }
+.text-center { text-align: center; }
+.flex-col { flex-direction: column; }
+.flex-grow { flex-grow: 1; }
+.h-full { height: 100%; }
+.block { display: block; }
+.text-xl { font-size: 1.25rem; }
+.text-lg { font-size: 1.125rem; }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+.border-glass { border-color: var(--color-border-glass); }
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+.hover\:text-accent-blue:hover { color: var(--color-accent-blue); }
+.hover\:text-white:hover { color: var(--color-text-primary); }
+.transition-colors { transition: color var(--transition-fast); }
+
+/* Animation spécifique aux cards */
+.blog-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 15px rgba(139, 92, 246, 0.3);
+    border-color: rgba(139, 92, 246, 0.5); /* Violet accent */
+}
+
+/* Grille */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+{% endblock %}

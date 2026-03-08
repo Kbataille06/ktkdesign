@@ -1,0 +1,135 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Studio (Portfolio) - KTK Designed{% endblock %}
+
+{% block content %}
+<section class="section pt-32">
+    <div class="container">
+        <h1 class="title-section mb-2 text-center">STUDIO</h1>
+        <p class="text-lead text-center mx-auto mb-10">Une sélection de travaux graphiques percutants, mêlant branding, digital et signalétique futuriste.</p>
+        
+        <!-- Filtres -->
+        <div class="flex flex-wrap justify-center gap-4 mb-10">
+            <button class="btn btn-primary active" data-filter="all">TOUT</button>
+            {% for cat in categories %}
+                <button class="btn" style="background:transparent; color:var(--text-secondary);" data-filter="{{ cat|lower|replace({' ': '-'}) }}">
+                    {{ cat|upper }}
+                </button>
+            {% endfor %}
+        </div>
+        
+        <!-- Grille de projets -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+            {% for project in projects %}
+                <a href="/studio/{{ project.slug }}" class="glass-card project-card portfolio-item" data-category="{{ project.category|lower|replace({' ': '-'}) }}">
+                    <div class="project-img-wrapper mb-4 rounded-lg overflow-hidden position-relative">
+                        {% if project.cover_image %}
+                            <img src="/{{ project.cover_image }}" alt="{{ project.title }}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        {% else %}
+                            <div class="bg-gray-900 aspect-video flex items-center justify-center text-gray-500 font-mono">NO_IMAGE</div>
+                        {% endif %}
+                        <div class="project-overlay">
+                            <span class="btn btn-primary btn-sm">DÉCOUVRIR</span>
+                        </div>
+                    </div>
+                    <span class="text-meta text-accent-cyan">{{ project.category }}</span>
+                    <h3 class="text-2xl font-bold mt-2">{{ project.title }}</h3>
+                    {% if project.client_name %}
+                        <p class="text-sm text-secondary mt-1">Client: {{ project.client_name }}</p>
+                    {% endif %}
+                </a>
+            {% else %}
+                <p class="text-secondary text-center col-span-full">Le studio est en cours de remplissage. Revenez bientôt.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+.pt-32 { padding-top: 8rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.justify-center { justify-content: center; }
+.gap-6 { gap: 1.5rem; }
+.position-relative { position: relative; }
+.transition-transform { transition-property: transform; }
+.duration-500 { transition-duration: 500ms; }
+.hover\:scale-110:hover { transform: scale(1.1); }
+.text-2xl { font-size: 1.5rem; }
+.text-sm { font-size: 0.875rem; }
+.bg-gray-900 { background-color: rgba(17, 24, 39, 0.4); }
+
+.project-img-wrapper {
+    aspect-ratio: 4/3;
+    position: relative;
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 12, 20, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    backdrop-filter: blur(4px);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* Simili Tailwind Grid */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    // JS Simple pour le filtrage
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('[data-filter]');
+        const items = document.querySelectorAll('.portfolio-item');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active
+                buttons.forEach(b => {
+                    b.classList.remove('btn-primary', 'active');
+                    b.style.background = 'transparent';
+                    b.style.color = 'var(--color-text-secondary)';
+                });
+                // Set active
+                btn.classList.add('btn-primary', 'active');
+                btn.style.background = '';
+                btn.style.color = '';
+
+                const filter = btn.getAttribute('data-filter');
+
+                items.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        // Simple animation
+                        gsap.fromTo(item, {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.4});
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

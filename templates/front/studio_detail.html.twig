@@ -1,0 +1,95 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ project.title }} - KTK Designed{% endblock %}
+
+{% block content %}
+<section class="section pt-32">
+    <div class="container">
+        <!-- En-tête du projet -->
+        <div class="mb-10 text-center mx-auto" style="max-width: 800px;">
+            <span class="text-meta text-accent-cyan">{{ project.category }}</span>
+            <h1 class="title-section mb-4">{{ project.title }}</h1>
+            
+            {% if project.client_name %}
+                <div class="inline-flex items-center justify-center gap-2 text-secondary mb-6">
+                    <span class="font-mono text-sm uppercase">Client:</span>
+                    <strong class="text-primary">{{ project.client_name }}</strong>
+                </div>
+            {% endif %}
+            
+            {% if project.description %}
+                <div class="project-description text-lead mt-6 text-left">
+                    {{ project.description|nl2br }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Image Principale / Cover -->
+        <div class="mb-12 rounded-lg overflow-hidden glass-card p-2">
+            {% if project.cover_image %}
+                <img src="/{{ project.cover_image }}" alt="{{ project.title }}" class="w-full object-cover rounded" style="max-height: 70vh;">
+            {% else %}
+                <div class="bg-gray-900 w-full flex items-center justify-center text-gray-500 font-mono" style="height: 50vh;">
+                    NO_COVER_IMAGE
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Galerie (Bientôt - via table photos liée si besoin, ou contenu HTML) -->
+        
+        <!-- Navigation Projet (Bientôt) -->
+        <div class="mt-16 pt-8 border-t border-glass flex justify-between items-center">
+            <a href="/studio" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                RETOUR AU STUDIO
+            </a>
+            
+            <a href="https://wa.me/33600000000" target="_blank" class="btn" style="border-color: var(--color-accent-purple); color: var(--color-accent-purple);">
+                UN PROJET SIMILAIRE ?
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+.pt-32 { padding-top: 8rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-16 { margin-top: 4rem; }
+.pt-8 { padding-top: 2rem; }
+.p-2 { padding: 0.5rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.inline-flex { display: inline-flex; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.w-full { width: 100%; }
+.object-cover { object-fit: cover; }
+.rounded { border-radius: 0.25rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.overflow-hidden { overflow: hidden; }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+.border-glass { border-color: var(--color-border-glass); }
+.bg-gray-900 { background-color: rgba(17, 24, 39, 0.4); }
+
+.project-description {
+    line-height: 1.8;
+}
+.project-description p {
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}

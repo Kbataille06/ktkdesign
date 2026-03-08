@@ -1,0 +1,130 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+<section class="section hero-section">
+    <!-- Particules générées en JS -->
+    <div id="particles-js" class="particles-container"></div>
+    
+    <div class="hero-content text-center">
+        <h1 class="title-hero glitch-text float-anim" data-text="IMPACT">IMPACT</h1>
+        <h2 class="title-hero-outline pulse-glow">VISUEL</h2>
+    </div>
+    
+    <div class="hero-meta">
+        <span class="text-meta">BASED IN DOLE, 39</span><br>
+        <span class="text-meta">KTK DESIGNED © {{ "now"|date("Y") }}</span>
+    </div>
+    
+    <div class="scroll-indicator">
+        <span class="text-meta" style="writing-mode: vertical-rl; transform: rotate(180deg);">SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- Preview Derniers Projets -->
+<section class="section">
+    <div class="container">
+        <h2 class="title-section mb-4">DERNIERS TRAVAUX</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {% for project in featured_projects %}
+                <a href="/studio/{{ project.slug }}" class="glass-card project-card">
+                    <div class="aspect-video bg-gray-900 rounded-lg overflow-hidden mb-3">
+                        {% if project.cover_image %}
+                            <img src="/{{ project.cover_image }}" alt="{{ project.title }}" class="w-full h-full object-cover">
+                        {% else %}
+                            <div class="w-full h-full flex items-center justify-center text-gray-500 font-mono">NO_IMAGE</div>
+                        {% endif %}
+                    </div>
+                    <span class="text-meta text-accent-cyan">{{ project.category }}</span>
+                    <h3 class="text-xl font-bold mt-1">{{ project.title }}</h3>
+                </a>
+            {% else %}
+                <p class="text-secondary col-span-full">Aucun projet à afficher pour le moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 0; /* Center exactly in the viewport */
+}
+
+.hero-meta {
+    position: absolute;
+    bottom: 2rem;
+    left: var(--container-padding);
+    text-align: left;
+    z-index: 10;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    right: var(--container-padding);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    z-index: 10;
+}
+
+.scroll-line {
+    width: 2px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--color-accent-blue), transparent);
+    animation: scroll-pulse 2s infinite;
+}
+
+@keyframes scroll-pulse {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    50.1% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.pulse-glow {
+    text-shadow: 0 0 20px var(--color-glow-blue);
+    animation: neon-pulse 3s infinite alternate;
+}
+
+@keyframes neon-pulse {
+    from { text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3); }
+    to { text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.5), 0 0 40px rgba(6, 182, 212, 0.4); }
+}
+
+/* Utilities pour la grid vite-fait en attendant de compulser ou Tailwind */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.gap-4 { gap: 1rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 2rem; }
+.mt-1 { margin-top: 0.5rem; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.object-cover { object-fit: cover; }
+.aspect-video { aspect-ratio: 16 / 9; }
+.rounded-lg { border-radius: 0.5rem; }
+.overflow-hidden { overflow: hidden; }
+.text-center { text-align: center; }
+.text-xl { font-size: 1.25rem; }
+.font-bold { font-weight: 700; }
+.text-accent-cyan { color: var(--color-accent-cyan); }
+.col-span-full { grid-column: 1 / -1; }
+
+@media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+    .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   KTK Designed - Animations & Effects
+   ========================================================================== */
+
+/* Glitch Effect on Text */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--color-accent-blue);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--color-accent-cyan);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(20px, 9999px, 88px, 0);
+    }
+
+    20% {
+        clip: rect(65px, 9999px, 2px, 0);
+    }
+
+    40% {
+        clip: rect(98px, 9999px, 45px, 0);
+    }
+
+    60% {
+        clip: rect(12px, 9999px, 120px, 0);
+    }
+
+    80% {
+        clip: rect(78px, 9999px, 34px, 0);
+    }
+
+    100% {
+        clip: rect(45px, 9999px, 98px, 0);
+    }
+}
+
+@keyframes glitch-anim-2 {
+    0% {
+        clip: rect(45px, 9999px, 12px, 0);
+    }
+
+    20% {
+        clip: rect(12px, 9999px, 98px, 0);
+    }
+
+    40% {
+        clip: rect(89px, 9999px, 34px, 0);
+    }
+
+    60% {
+        clip: rect(23px, 9999px, 67px, 0);
+    }
+
+    80% {
+        clip: rect(67px, 9999px, 12px, 0);
+    }
+
+    100% {
+        clip: rect(5px, 9999px, 45px, 0);
+    }
+}
+
+/* Neon Pulse */
+.neon-pulse {
+    animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .5;
+        box-shadow: 0 0 10px var(--color-accent-blue);
+    }
+}
+
+/* Float Animation */
+.float-anim {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}

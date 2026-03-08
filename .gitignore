@@ -1,0 +1,21 @@
+# Dépendances
+vendor/
+
+# Environnement
+.env
+
+# Uploads utilisateur (ne pas versionner les images)
+uploads/projects/*
+uploads/blog/*
+!uploads/projects/.gitkeep
+!uploads/blog/.gitkeep
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp

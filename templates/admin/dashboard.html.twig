@@ -1,0 +1,47 @@
+{% extends "admin/layout.html.twig" %}
+
+{% block title %}Dashboard - KTK Admin{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Vue d'ensemble système</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+    <!-- Stat 1 -->
+    <div class="card" style="margin-bottom: 0; border-left: 3px solid var(--accent);">
+        <h3 style="color: var(--text-muted); font-size: 0.875rem; font-weight: normal;">Projets Portfolio</h3>
+        <p style="font-size: 2rem; font-weight: bold; font-family: 'JetBrains Mono', monospace; margin-top: 0.5rem;">
+            {{ total_projects|default(0) }}
+        </p>
+    </div>
+
+    <!-- Stat 2 -->
+    <div class="card" style="margin-bottom: 0; border-left: 3px solid var(--accent);">
+        <h3 style="color: var(--text-muted); font-size: 0.875rem; font-weight: normal;">Articles publiés</h3>
+        <p style="font-size: 2rem; font-weight: bold; font-family: 'JetBrains Mono', monospace; margin-top: 0.5rem;">
+            0
+        </p>
+    </div>
+    
+    <!-- Stat 3 -->
+    <div class="card" style="margin-bottom: 0; border-left: 3px solid var(--accent);">
+        <h3 style="color: var(--text-muted); font-size: 0.875rem; font-weight: normal;">Expertises actives</h3>
+        <p style="font-size: 2rem; font-weight: bold; font-family: 'JetBrains Mono', monospace; margin-top: 0.5rem;">
+            4
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Bienvenue sur le CMS KTK</h2>
+    <p style="color: var(--text-muted); margin-top: 1rem; line-height: 1.6;">
+        Ce back-office sur mesure vous permet de gérer l'intégralité du contenu de votre site web.
+        Utilisez le menu latéral pour naviguer entre les différentes sections.
+    </p>
+    
+    <div style="margin-top: 2rem; padding: 1rem; background: rgba(59,130,246,0.05); border-radius: 4px; border-left: 3px solid var(--accent);">
+        <strong>Astuce :</strong> La page d'accueil affiche les 4 premiers projets du Portfolio (triés par ordre d'affichage).
+    </div>
+</div>
+{% endblock %}

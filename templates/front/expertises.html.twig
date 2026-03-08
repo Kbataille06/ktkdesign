@@ -1,0 +1,114 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Expertises - KTK Designed{% endblock %}
+
+{% block content %}
+<section class="section pt-32">
+    <div class="container">
+        <h1 class="title-section mb-4 text-center">NOS EXPERTISES</h1>
+        <p class="text-lead text-center mx-auto mb-10">Création visuelle sur-mesure combinant esthétique radicale et efficacité digitale.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Expertise 1 -->
+            <div class="glass-card expertise-card">
+                <div class="icon-wrapper mb-4">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <h3 class="font-heading text-3xl mb-3">BRANDING</h3>
+                <p class="text-secondary">Identité visuelle de marque forte et percutante. Logo, charte graphique, typographie et déclinaisons pour affirmer votre positionnement de manière unique.</p>
+            </div>
+
+            <!-- Expertise 2 -->
+            <div class="glass-card expertise-card">
+                <div class="icon-wrapper mb-4">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <h3 class="font-heading text-3xl mb-3">DIGITAL DESIGN</h3>
+                <p class="text-secondary">Conception d'interfaces web et mobiles (UI/UX). Expériences numériques immersives, animations fluides et interfaces intuitives pour captiver l'utilisateur.</p>
+            </div>
+
+            <!-- Expertise 3 -->
+            <div class="glass-card expertise-card">
+                <div class="icon-wrapper mb-4">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h3 class="font-heading text-3xl mb-3">SIGNALÉTIQUE</h3>
+                <p class="text-secondary">Design de signalétique événementielle, covering de véhicules, habillage de stands et enseignes lumineuses (Néons, LEDs).</p>
+            </div>
+
+            <!-- Expertise 4 -->
+            <div class="glass-card expertise-card">
+                <div class="icon-wrapper mb-4">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <h3 class="font-heading text-3xl mb-3">PRINT & ÉDITION</h3>
+                <p class="text-secondary">Design de supports imprimés premiums. Affiches, brochures, packaging et direction artistique pour supports physiques haut de gamme.</p>
+            </div>
+        </div>
+        
+        <div class="text-center mt-12 pt-8 border-t border-glass">
+            <h2 class="title-section mb-6" style="font-size: 2rem;">PRÊT À FAIRE PASSER VOTRE IMAGE AU NIVEAU SUPÉRIEUR ?</h2>
+            <a href="https://wa.me/33600000000" target="_blank" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1rem;">
+                DÉMARRER UN PROJET
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block stylesheets %}
+<style>
+.pt-32 { padding-top: 8rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.mt-12 { margin-top: 3rem; }
+.pt-8 { padding-top: 2rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.gap-8 { gap: 2rem; }
+.text-center { text-align: center; }
+.font-heading { font-family: var(--font-heading); }
+.text-3xl { font-size: 2rem; line-height: 1; letter-spacing: 1px; }
+.text-secondary { color: var(--color-text-secondary); }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+.border-glass { border-color: var(--color-border-glass); }
+
+.icon-wrapper {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3) inset;
+}
+
+.expertise-card:hover .icon-wrapper svg {
+    animation: pulse 1s infinite alternate;
+}
+
+/* Grille */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+@media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+{% endblock %}

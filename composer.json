@@ -1,0 +1,19 @@
+{
+    "name": "ktkdesign/cms",
+    "description": "CMS custom pour KTK Designed — Studio de design graphique futuriste",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "altorouter/altorouter": "^1.2",
+        "twig/twig": "^3.8",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "KTK\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}
