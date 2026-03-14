@@ -1,171 +1,257 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}CMS - KTK Designed{% endblock %}</title>
+    <title>{% block title %}KTK_SYSTEM // ADMIN{% endblock %}</title>
     
+    <!-- Google Fonts: Inter, Bebas Neue, Space Grotesk, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
     
+    <!-- Tailwind CSS (CDN for admin) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3B82F6", // Blue
+                        "secondary": "#06b6d4", // Cyan
+                        "accent": "#ec4899", // Pink
+                        "success": "#0df26c", // Neon Green
+                        "danger": "#ef4444",
+                        "bg-main": "#070C14",
+                        "bg-panel": "rgba(13, 21, 38, 0.7)",
+                        "panel-border": "rgba(59, 130, 246, 0.3)"
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "heading": ["Bebas Neue", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root {
-            --bg-dark: #070C14;
-            --bg-panel: #0D1526;
-            --text-main: #FFFFFF;
-            --text-muted: rgba(255, 255, 255, 0.6);
-            --accent: #3B82F6;
-            --accent-hover: #2563EB;
-            --danger: #EF4444;
-            --border: rgba(255, 255, 255, 0.1);
-        }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            display: flex;
-            min-height: 100vh;
+            background-color: theme('colors.bg-main');
+            color: #f1f5f9;
+            /* Cyber grid background layer */
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Panel styles */
+        .glass-panel {
+            background: theme('colors.bg-panel');
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid theme('colors.panel-border');
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
         }
         
-        /* Sidebar */
-        .sidebar {
-            width: 250px;
-            background-color: var(--bg-panel);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
+        .corner-marker {
+            position: absolute;
+            width: 12px; height: 12px;
+            z-index: 10;
+        }
+        .corner-tl { top: -1px; left: -1px; border-top: 2px solid theme('colors.primary'); border-left: 2px solid theme('colors.primary'); }
+        .corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid theme('colors.primary'); border-right: 2px solid theme('colors.primary'); }
+
+        .scanlines {
+            position: fixed; inset: 0; z-index: 50; pointer-events: none;
+            background: repeating-linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+            background-size: 100% 4px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: theme('colors.bg-main'); }
+        ::-webkit-scrollbar-thumb { background: theme('colors.panel-border'); }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.primary'); }
+
+        /* Navigation specifics */
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+            background: theme('colors.primary');
+            opacity: 0.1; transition: width 0.3s ease;
+        }
+        .nav-link.active::before, .nav-link:hover::before { width: 100%; }
+        .nav-link.active { border-right: 3px solid theme('colors.primary'); }
+
+        /* Buttons & Inputs */
+        .btn-cyber {
+            font-family: theme('fontFamily.mono');
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .btn-cyber:hover {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
         }
         
-        .sidebar-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.2rem;
-            font-weight: bold;
-            letter-spacing: 2px;
-            color: var(--accent);
-        }
-        
-        .nav-menu {
-            list-style: none;
-            padding: 1rem 0;
-            flex-grow: 1;
-        }
-        
-        .nav-item a {
-            display: flex;
-            align-items: center;
-            padding: 0.75rem 1.5rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: all 0.2s;
-            gap: 0.75rem;
-        }
-        
-        .nav-item a:hover, .nav-item a.active {
-            color: var(--text-main);
-            background-color: rgba(59, 130, 246, 0.1);
-            border-right: 3px solid var(--accent);
-        }
-        
-        .sidebar-footer {
-            padding: 1rem;
-            border-top: 1px solid var(--border);
-        }
-        
-        /* Main Content */
-        .main-content {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-        }
-        
-        .topbar {
-            height: 60px;
-            background-color: var(--bg-panel);
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 0 2rem;
-        }
-        
-        .content-area {
-            padding: 2rem;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-        }
-        
-        /* Utils */
-        .btn {
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            cursor: pointer;
-            text-decoration: none;
+        .cyber-input {
+            background-color: rgba(0,0,0,0.6) !important;
+            border: 1px solid theme('colors.panel-border') !important;
+            color: #ffffff !important;
             font-family: inherit;
-            font-size: 0.875rem;
-            transition: background 0.2s;
         }
-        .btn:hover { background-color: var(--accent-hover); }
-        .btn-danger { background-color: transparent; border: 1px solid var(--danger); color: var(--danger); }
-        .btn-danger:hover { background-color: rgba(239, 68, 68, 0.1); }
-        
-        .card {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
+        .cyber-input:focus {
+            outline: none !important;
+            border-color: theme('colors.primary') !important;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3) !important;
+            background-color: rgba(0,0,0,0.8) !important;
         }
-        
-        h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
-        
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
-        th { color: var(--text-muted); font-weight: 500; font-size: 0.875rem; }
     </style>
     {% block stylesheets %}{% endblock %}
 </head>
-<body>
+<body class="flex min-h-screen text-slate-200 antialiased font-sans">
     
+    <div class="scanlines"></div>
+
+    <!-- Mobile Header -->
+    <div class="md:hidden flex items-center justify-between p-4 glass-panel border-b border-panel-border relative z-30">
+        <h1 class="font-mono text-lg font-bold tracking-widest text-primary">KTK_ADMIN</h1>
+        <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </div>
+
     {% if session_user %}
-    <aside class="sidebar">
-        <div class="sidebar-header">KTK_ADMIN</div>
-        <ul class="nav-menu">
-            <li class="nav-item"><a href="/admin" class="{% if current_page == 'dashboard' %}active{% endif %}">Dashboard</a></li>
-            <li class="nav-item"><a href="/admin/portfolio" class="{% if current_page == 'portfolio' %}active{% endif %}">Portfolio</a></li>
-            <li class="nav-item"><a href="/admin/blog" class="{% if current_page == 'blog' %}active{% endif %}">Journal (Blog)</a></li>
-            <li class="nav-item"><a href="/admin/services" class="{% if current_page == 'services' %}active{% endif %}">Expertises</a></li>
-            <li class="nav-item"><a href="/admin/about" class="{% if current_page == 'about' %}active{% endif %}">À propos & CV</a></li>
-        </ul>
-        <div class="sidebar-footer">
-            <a href="/" target="_blank" class="btn btn-danger" style="display:block; text-align:center; margin-bottom:0.5rem;">Voir le site</a>
-            <a href="/admin/logout" class="text-muted" style="display:block; text-align:center; text-decoration:none; font-size:0.8rem; color:var(--text-muted);">Déconnexion</a>
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 w-64 flex-shrink-0 glass-panel border-r border-t-0 border-b-0 border-l-0 flex flex-col z-40 transition-transform duration-300 ease-in-out md:flex">
+        <!-- Close button (Mobile) -->
+        <button id="close-sidebar" class="absolute top-4 right-4 text-slate-400 hover:text-white md:hidden">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <!-- Header Sidebar -->
+        <div class="p-6 border-b border-panel-border mt-8 md:mt-0">
+            <h1 class="font-mono text-xl font-bold tracking-widest text-primary hidden md:block">KTK_ADMIN<span class="animate-pulse">_</span></h1>
+            <div class="text-[0.65rem] text-slate-400 font-mono mt-1 uppercase tracking-widest flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-success rounded-full block animate-pulse"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
+        
+        <!-- Main Navigation -->
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="/admin" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors {{ current_page == 'dashboard' ? 'bg-slate-800/50 text-white border-l-2 border-primary' : '' }}">
+                    <span class="w-5 h-5 flex items-center justify-center font-mono opacity-50">&lt;D&gt;</span>
+                    <span class="tracking-wider">DASHBOARD</span>
+                </a>
+                
+                <div class="px-4 py-3 mt-4">
+                    <span class="text-[10px] font-mono text-slate-600 uppercase tracking-widest block mb-2">// MODULES_ACTIFS</span>
+                </div>
+                
+                <a href="/admin/portfolio" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors {{ current_page == 'portfolio' ? 'bg-slate-800/50 text-white border-l-2 border-primary' : '' }}">
+                    <span class="w-5 h-5 flex items-center justify-center font-mono opacity-50">&lt;P&gt;</span>
+                    <span class="tracking-wider">PORTFOLIO</span>
+                </a>
+                
+                <!-- WEbmail/Contacts -->
+                <a href="/admin/contact" class="flex items-center justify-between px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors {{ current_page == 'contact' ? 'bg-slate-800/50 text-white border-l-2 border-primary' : '' }}">
+                    <div class="flex items-center gap-3">
+                        <span class="w-5 h-5 flex items-center justify-center font-mono opacity-50">&lt;M&gt;</span>
+                        <span class="tracking-wider">MESSAGERIE</span>
+                    </div>
+                </a>
+                
+                <!-- Placeholder pour Futur Modules -->
+                <div class="flex items-center gap-3 px-4 py-3 text-slate-600 cursor-not-allowed">
+                    <span class="w-5 h-5 flex items-center justify-center font-mono opacity-30">&lt;B&gt;</span>
+                    <span class="tracking-wider text-sm">BLOG [OFFLINE]</span>
+                </div>
+            </nav>    
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="/admin/services" class="nav-link flex items-center px-6 py-3 text-sm font-mono {% if current_page == 'services' %}active text-white{% else %}text-slate-400 hover:text-white{% endif %}">
+                        <span class="mr-3 text-primary opacity-70">&gt;</span> EXPERTISES_SYS
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/about" class="nav-link flex items-center px-6 py-3 text-sm font-mono {% if current_page == 'about' %}active text-white{% else %}text-slate-400 hover:text-white{% endif %}">
+                        <span class="mr-3 text-primary opacity-70">&gt;</span> IDENTITY_CONFIG
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Footer Sidebar -->
+        <div class="p-4 border-t border-panel-border bg-bg-main/50">
+            <a href="/" target="_blank" class="block w-full text-center py-2 text-xs border border-panel-border hover:bg-primary/10 hover:border-primary text-slate-300 font-mono transition-colors mb-2">
+                [ VISUALISER LE SITE ]
+            </a>
+            <a href="/admin/logout" class="block w-full text-center py-2 text-xs border border-danger/30 text-danger hover:bg-danger/10 hover:border-danger font-mono transition-colors">
+                [ DECONNEXION ]
+            </a>
         </div>
     </aside>
+
+    <!-- Overlay Mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden backdrop-blur-sm"></div>
     {% endif %}
 
-    <main class="main-content">
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0 h-[calc(100vh-65px)] md:h-screen overflow-hidden z-10 relative bg-bg-main">
         {% if session_user %}
-        <header class="topbar">
-            <span style="color:var(--text-muted); font-size:0.875rem;">Connecté en tant que <strong>{{ session_user.username }}</strong></span>
+        <!-- Topbar -->
+        <header class="hidden md:flex flex-wrap h-16 glass-panel border-b border-panel-border border-t-0 border-x-0 items-center justify-between px-8 bg-bg-panel/90">
+            <div class="font-mono text-xs text-slate-400">
+                // CONNECTED: <span class="text-white">{{ session_user.username|upper }}</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400 mt-2 sm:mt-0 overflow-x-auto whitespace-nowrap">
+                {% block header_actions %}{% endblock %}
+            </div>
         </header>
         {% endif %}
         
-        <div class="content-area">
-            {% block content %}{% endblock %}
+        <!-- Content Area with Custom Scrollbar -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 scroll-smooth">
+            <div class="max-w-7xl mx-auto min-w-full lg:min-w-0 overflow-x-auto">
+                {% block content %}{% endblock %}
+            </div>
         </div>
     </main>
     
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const closeBtn = document.getElementById('close-sidebar');
+
+            if (btn && sidebar && overlay) {
+                const toggleMenu = () => {
+                    sidebar.classList.toggle('-translate-x-full');
+                    overlay.classList.toggle('hidden');
+                };
+
+                btn.addEventListener('click', toggleMenu);
+                overlay.addEventListener('click', toggleMenu);
+                if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+            }
+        });
+    </script>
     {% block javascripts %}{% endblock %}
 </body>
 </html>

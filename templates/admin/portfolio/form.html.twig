@@ -1,0 +1,132 @@
+{% extends "admin/layout.html.twig" %}
+
+{% block title %}
+    {% if project %}Éditer le projet #{{ project.id }}{% else %}Nouveau Projet{% endif %} // KTK_ADMIN
+{% endblock %}
+
+{% block header_actions %}
+<a href="/admin/portfolio" class="px-4 py-2 border border-panel-border text-slate-300 hover:text-white hover:bg-bg-main/50 font-mono text-sm transition-colors flex items-center gap-2">
+    <span>←</span> RETOUR
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h1 class="font-display text-2xl md:text-3xl font-bold uppercase tracking-wide text-white">
+            {% if project %}Édition : {{ project.title }}{% else %}NOUVELLE ENTRÉE SYSTÈME{% endif %}
+        </h1>
+        <p class="font-mono text-primary text-xs md:text-sm mt-1">// CONFIGURATION_DATA</p>
+    </div>
+</div>
+
+{% if error %}
+<div class="bg-danger/10 border border-danger/30 text-danger px-4 py-3 mb-6 font-mono text-sm flex items-center gap-3">
+    <span class="block w-2 h-2 bg-danger rotate-45"></span>
+    SYSERR: {{ error }}
+</div>
+{% endif %}
+
+<div class="glass-panel p-6 md:p-8 relative">
+    <div class="corner-marker corner-tl"></div>
+    <div class="corner-marker corner-br"></div>
+    
+    <form action="{% if project %}/admin/portfolio/edit/{{ project.id }}{% else %}/admin/portfolio/add{% endif %}" method="post" enctype="multipart/form-data" class="space-y-6 relative z-10">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Colonne 1 -->
+            <div class="space-y-6">
+                <div>
+                    <label for="title" class="block font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Titre du projet *</label>
+                    <input type="text" id="title" name="title" required value="{{ project.title|default('') }}"
+                           class="cyber-input w-full px-4 py-3 text-sm focus:ring-0">
+                </div>
+                
+                <div>
+                    <label for="slug" class="block font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Identifiant URL (Slug)</label>
+                    <input type="text" id="slug" name="slug" value="{{ project.slug|default('') }}" placeholder="Auto-généré si vide"
+                           class="cyber-input w-full px-4 py-3 text-sm focus:ring-0 text-slate-400">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="category" class="block font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Catégorie</label>
+                        <select id="category" name="category" class="cyber-input w-full px-4 py-3 text-sm focus:ring-0 appearance-none bg-bg-main">
+                            <option value="">Sélectionner...</option>
+                            <option value="Branding" {% if project.category|default('') == 'Branding' %}selected{% endif %}>Branding</option>
+                            <option value="UI/UX" {% if project.category|default('') == 'UI/UX' %}selected{% endif %}>UI/UX</option>
+                            <option value="Design 3D" {% if project.category|default('') == 'Design 3D' %}selected{% endif %}>Design 3D</option>
+                            <option value="Direction Artistique" {% if project.category|default('') == 'Direction Artistique' %}selected{% endif %}>Direction Artistique</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="client_name" class="block font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Client</label>
+                        <input type="text" id="client_name" name="client_name" value="{{ project.client_name|default('') }}"
+                               class="cyber-input w-full px-4 py-3 text-sm focus:ring-0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne 2 -->
+            <div class="space-y-6">
+                <div>
+                    <label for="cover_image" class="block font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Image de couverture</label>
+                    
+                    {% if project.cover_image %}
+                    <div class="mb-3 p-2 border border-panel-border bg-bg-main/50 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400 truncate w-2/3">{{ project.cover_image }}</span>
+                        <img src="{{ project.cover_image }}" alt="Preview" class="w-16 h-12 object-cover border border-slate-700">
+                    </div>
+                    {% endif %}
+                    
+                    <input type="file" id="cover_image" name="cover_image" accept="image/*"
+                           class="cyber-input w-full px-4 py-2.5 text-sm focus:ring-0 font-mono file:mr-4 file:py-1 file:px-3 file:border-0 file:text-xs file:font-mono file:bg-primary/20 file:text-primary hover:file:bg-primary hover:file:text-white transition-all">
+                    <p class="text-[10px] text-slate-500 font-mono mt-2">Formats rec: JPG, PNG, WEBP. Laissez vide pour conserver l'image actuelle.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                     <div>
+                        <label for="display_order" class="block font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Ordre (0 = Premier)</label>
+                        <input type="number" id="display_order" name="display_order" value="{{ project.display_order|default(0) }}"
+                               class="cyber-input w-full px-4 py-3 text-sm focus:ring-0">
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-panel-border/50">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div class="relative flex items-center justify-center w-5 h-5 border border-panel-border bg-bg-main transition-colors group-hover:border-primary">
+                            <input type="checkbox" name="is_published" class="opacity-0 absolute inset-0 cursor-pointer peer" {% if project is null or project.is_published %}checked{% endif %}>
+                            <svg class="w-3 h-3 text-success hidden peer-checked:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="font-mono text-sm text-slate-300 group-hover:text-white transition-colors">>> PUBLIER.EXE (Visible public)</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div class="relative flex items-center justify-center w-5 h-5 border border-panel-border bg-bg-main transition-colors group-hover:border-accent">
+                            <input type="checkbox" name="is_featured" class="opacity-0 absolute inset-0 cursor-pointer peer" {% if project.is_featured|default(0) %}checked{% endif %}>
+                            <svg class="w-3 h-3 text-accent hidden peer-checked:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span class="font-mono text-sm text-slate-300 group-hover:text-accent transition-colors">>> HOME_FEATURED (Max 3 Recommandés)</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <label for="description" class="block font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Description détaillée (HTML supporté)</label>
+            <textarea id="description" name="description" rows="6"
+                      class="cyber-input w-full px-4 py-3 text-sm focus:ring-0 font-mono resize-y">{{ project.description|default('') }}</textarea>
+        </div>
+        
+        <div class="pt-6 border-t border-panel-border flex justify-end gap-4">
+            <a href="/admin/portfolio" class="px-6 py-3 border border-panel-border text-slate-300 hover:text-white hover:bg-bg-main font-mono text-sm transition-colors uppercase tracking-widest">
+                [ ANNULER ]
+            </a>
+            <button type="submit" class="btn-cyber bg-primary/20 hover:bg-primary text-white border border-primary px-8 py-3 text-sm flex items-center gap-2 group">
+                <span class="group-hover:tracking-widest transition-all duration-300">{% if project %}MISE À JOUR{% else %}SAUVEGARDER{% endif %}</span>
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

@@ -1,47 +1,115 @@
 {% extends "admin/layout.html.twig" %}
 
-{% block title %}Dashboard - KTK Admin{% endblock %}
+{% block title %}Dashboard // KTK_ADMIN{% endblock %}
+
+{% block header_actions %}
+<span class="px-2 py-1 bg-primary/20 border border-primary/50 text-white animate-pulse">
+    MODE: SUPERUSER (R/W)
+</span>
+{% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center;">
-    <h1>Vue d'ensemble système</h1>
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h1 class="font-display text-2xl md:text-3xl font-bold uppercase tracking-wide text-white">VUE D'ENSEMBLE</h1>
+        <p class="font-mono text-primary text-xs md:text-sm mt-1">// STATUS: MONITORED // SYSTEM_ID: ALPHA_01</p>
+    </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-10 w-full">
+    
     <!-- Stat 1 -->
-    <div class="card" style="margin-bottom: 0; border-left: 3px solid var(--accent);">
-        <h3 style="color: var(--text-muted); font-size: 0.875rem; font-weight: normal;">Projets Portfolio</h3>
-        <p style="font-size: 2rem; font-weight: bold; font-family: 'JetBrains Mono', monospace; margin-top: 0.5rem;">
-            {{ total_projects|default(0) }}
-        </p>
+    <div class="glass-panel bg-bg-main/80 p-5 md:p-6 relative group overflow-hidden">
+        <div class="corner-marker corner-tl"></div>
+        <div class="corner-marker corner-br"></div>
+        <!-- BG Hover effect -->
+        <div class="absolute inset-0 bg-primary/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+        
+        <div class="relative z-10 flex flex-col">
+            <span class="font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest leading-tight">>> PROJETS PORTFOLIO</span>
+            <div class="flex items-end justify-between">
+                <span class="font-heading text-4xl md:text-5xl text-white">{{ total_projects|default(0) }}</span>
+                <a href="/admin/portfolio" class="text-primary hover:text-white transition-colors">
+                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+            <div class="w-full bg-slate-800/50 h-1 mt-4">
+                <div class="bg-primary h-1" style="width: 100%"></div>
+            </div>
+        </div>
     </div>
 
     <!-- Stat 2 -->
-    <div class="card" style="margin-bottom: 0; border-left: 3px solid var(--accent);">
-        <h3 style="color: var(--text-muted); font-size: 0.875rem; font-weight: normal;">Articles publiés</h3>
-        <p style="font-size: 2rem; font-weight: bold; font-family: 'JetBrains Mono', monospace; margin-top: 0.5rem;">
-            0
-        </p>
+    <div class="glass-panel bg-bg-main/80 p-5 md:p-6 relative group overflow-hidden">
+        <div class="corner-marker corner-tl" style="border-color: theme('colors.secondary')"></div>
+        <div class="corner-marker corner-br" style="border-color: theme('colors.secondary')"></div>
+        <!-- BG Hover effect -->
+        <div class="absolute inset-0 bg-secondary/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+        
+        <div class="relative z-10 flex flex-col">
+            <span class="font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest leading-tight">>> ARTICLES JOURNAL</span>
+            <div class="flex items-end justify-between">
+                <span class="font-heading text-4xl md:text-5xl text-white">0</span>
+                <a href="/admin/blog" class="text-secondary hover:text-white transition-colors">
+                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+            <div class="w-full bg-slate-800/50 h-1 mt-4">
+                <div class="bg-secondary h-1" style="width: 0%"></div>
+            </div>
+        </div>
     </div>
-    
+
     <!-- Stat 3 -->
-    <div class="card" style="margin-bottom: 0; border-left: 3px solid var(--accent);">
-        <h3 style="color: var(--text-muted); font-size: 0.875rem; font-weight: normal;">Expertises actives</h3>
-        <p style="font-size: 2rem; font-weight: bold; font-family: 'JetBrains Mono', monospace; margin-top: 0.5rem;">
-            4
-        </p>
+    <div class="glass-panel bg-bg-main/80 p-5 md:p-6 relative group overflow-hidden">
+        <div class="corner-marker corner-tl" style="border-color: theme('colors.accent')"></div>
+        <div class="corner-marker corner-br" style="border-color: theme('colors.accent')"></div>
+        <!-- BG Hover effect -->
+        <div class="absolute inset-0 bg-accent/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+        
+        <div class="relative z-10 flex flex-col">
+            <span class="font-mono text-[10px] md:text-xs text-slate-400 mb-2 uppercase tracking-widest leading-tight">>> EXPERTISES SYSTEM</span>
+            <div class="flex items-end justify-between">
+                <span class="font-heading text-4xl md:text-5xl text-white">4</span>
+                <a href="/admin/services" class="text-accent hover:text-white transition-colors">
+                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+            <div class="w-full bg-slate-800/50 h-1 mt-4">
+                <div class="bg-accent h-1" style="width: 100%"></div>
+            </div>
+        </div>
     </div>
 </div>
 
-<div class="card">
-    <h2>Bienvenue sur le CMS KTK</h2>
-    <p style="color: var(--text-muted); margin-top: 1rem; line-height: 1.6;">
-        Ce back-office sur mesure vous permet de gérer l'intégralité du contenu de votre site web.
-        Utilisez le menu latéral pour naviguer entre les différentes sections.
-    </p>
+<!-- Welcome Section -->
+<div class="glass-panel bg-bg-main/90 p-6 md:p-8 relative">
+    <div class="corner-marker corner-tl"></div>
+    <div class="corner-marker corner-br"></div>
     
-    <div style="margin-top: 2rem; padding: 1rem; background: rgba(59,130,246,0.05); border-radius: 4px; border-left: 3px solid var(--accent);">
-        <strong>Astuce :</strong> La page d'accueil affiche les 4 premiers projets du Portfolio (triés par ordre d'affichage).
+    <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
+        <div class="flex-1 w-full">
+            <h2 class="font-display text-xl md:text-2xl font-bold text-white mb-3 md:mb-4">SYSTEM BOOT COMPLETE</h2>
+            <p class="text-sm md:text-base text-slate-300 leading-relaxed mb-6">
+                Bienvenue dans l'interface de gestion de <strong class="text-white font-mono break-all">KTK_DESIGNED</strong>. 
+                Ce panneau de contrôle vous permet de moduler les données publiques de la plateforme.
+            </p>
+            
+            <div class="bg-primary/10 border-l-2 border-primary p-3 md:p-4 rounded-r font-mono text-xs md:text-sm text-slate-300">
+                <span class="text-primary block mb-1 font-bold">>> INFO_LOG</span>
+                La section Portfolio gère les travaux visibles en priorité sur la page Studio et la page d'Accueil.
+            </div>
+        </div>
+        
+        <div class="hidden lg:block w-32 h-32 md:w-48 md:h-48 border border-primary/30 rounded-full relative animate-[spin_30s_linear_infinite] opacity-50 flex-shrink-0">
+            <!-- Deco element -->
+            <div class="absolute top-0 left-1/2 w-1.5 h-1.5 md:w-2 md:h-2 bg-primary transform -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_10px_#3B82F6]"></div>
+            <div class="absolute bottom-0 top-1/2 left-1/2 w-[1px] h-1/2 bg-gradient-to-t from-primary to-transparent transform -translate-x-1/2"></div>
+            <div class="absolute inset-3 md:inset-4 border border-dashed border-primary/20 rounded-full"></div>
+            <div class="absolute inset-6 md:inset-8 border border-primary/10 rounded-full"></div>
+        </div>
     </div>
 </div>
+
 {% endblock %}

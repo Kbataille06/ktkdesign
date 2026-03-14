@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KTK Designed Transmission Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3c83f6",
+                        "cyan-neon": "#06B6D4",
+                        "pink-neon": "#EC4899",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#070C14",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(13, 21, 38, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(60, 131, 246, 0.3);
+        }
+        .grid-overlay {
+            background-image: linear-gradient(rgba(60, 131, 246, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(60, 131, 246, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glow-border {
+            box-shadow: 0 0 10px rgba(60, 131, 246, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-slate-100 min-h-screen selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden grid-overlay">
+<!-- Header Section -->
+<header class="flex items-center bg-background-dark/80 backdrop-blur-md p-6 pt-10 justify-between border-b border-primary/20">
+<div class="flex flex-col">
+<h1 class="text-white text-4xl font-bold leading-none tracking-tighter uppercase italic">
+                    TRANSMISSION
+                </h1>
+<p class="text-cyan-neon font-mono text-[10px] tracking-[0.2em] mt-2 flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-neon opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-neon"></span>
+</span>
+                    // SYSTEM_ONLINE
+                </p>
+</div>
+<div class="flex size-12 shrink-0 items-center justify-center border border-primary/30 rounded">
+<span class="material-symbols-outlined text-primary text-2xl">sensors</span>
+</div>
+</header>
+<main class="flex-1 p-5 space-y-8">
+<!-- Info Section -->
+<section class="space-y-4">
+<div class="glass-card p-4 rounded-lg flex items-center gap-4 relative overflow-hidden group">
+<div class="absolute top-0 left-0 h-full w-1 bg-pink-neon"></div>
+<div class="flex h-12 w-12 items-center justify-center rounded border border-primary/20 bg-primary/10">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div class="flex flex-col">
+<p class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Location_Node</p>
+<p class="text-white font-bold text-lg">Dole, France</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-lg flex items-center gap-4 relative overflow-hidden">
+<div class="absolute top-0 left-0 h-full w-1 bg-cyan-neon"></div>
+<div class="flex h-12 w-12 items-center justify-center rounded border border-primary/20 bg-primary/10">
+<span class="material-symbols-outlined text-primary">alternate_email</span>
+</div>
+<div class="flex flex-col">
+<p class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Protocol_Email</p>
+<p class="text-white font-bold text-lg">contact@ktk-designed.com</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-lg flex items-center gap-4 relative overflow-hidden">
+<div class="absolute top-0 left-0 h-full w-1 bg-primary"></div>
+<div class="flex h-12 w-12 items-center justify-center rounded border border-primary/20 bg-primary/10">
+<span class="material-symbols-outlined text-primary">phone_iphone</span>
+</div>
+<div class="flex flex-col">
+<p class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Secure_Line</p>
+<p class="text-white font-bold text-lg">+33 [0] 6 42 00 00 00</p>
+</div>
+</div>
+</section>
+<!-- Map Placeholder with Location Attribute -->
+<div class="w-full h-40 rounded-lg border border-primary/20 bg-slate-900/50 relative overflow-hidden grayscale contrast-125 opacity-60">
+<img alt="Stylized dark technical map of Dole France" class="w-full h-full object-cover" data-location="Dole, France" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr_BL9lVss0QpTlsLrxEHaij-2eX_dlH-nI1wSwJfk7ixqpVrGiBVDJjZ4yNQ0aKviI88r6edJo8Z6QrDcl_lLd5j2m2wXfCnfsNZsEhUFuxGGwAfTmqdxtmvZKHu4CNvMmdxZfE_HpDOmKt5n9IgF-BWz0Vao505t-JdqypUXN8BmgCLx9SFvBrh4Xs7Xt1VRlVCfhOwnzAwtNj_50qEI60jIWGBIftu8o3PzkBtnZQjZ0scG8S9TiIBOZ35z7qTf9CE1lngulaKp"/>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+<div class="absolute inset-0 border-[0.5px] border-white/5 pointer-events-none"></div>
+</div>
+<!-- Form Section -->
+<section class="space-y-6">
+<h3 class="font-mono text-[12px] text-pink-neon tracking-widest uppercase flex items-center gap-2">
+<span class="h-[1px] w-8 bg-pink-neon"></span> 
+                    Establish_Connection
+                </h3>
+<form class="space-y-5">
+<div class="space-y-2">
+<label class="font-mono text-[10px] text-primary tracking-tighter uppercase">IDENTIFIANT [Nom]</label>
+<input class="w-full bg-background-dark/40 border border-primary/30 rounded p-3 text-white focus:ring-1 focus:ring-cyan-neon focus:border-cyan-neon outline-none placeholder:text-slate-600 transition-all" placeholder="Enter identity..." type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-mono text-[10px] text-primary tracking-tighter uppercase">FREQUENCE [Email]</label>
+<input class="w-full bg-background-dark/40 border border-primary/30 rounded p-3 text-white focus:ring-1 focus:ring-cyan-neon focus:border-cyan-neon outline-none placeholder:text-slate-600 transition-all" placeholder="user@network.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-mono text-[10px] text-primary tracking-tighter uppercase">MESSAGE_DATA [Message]</label>
+<textarea class="w-full bg-background-dark/40 border border-primary/30 rounded p-3 text-white focus:ring-1 focus:ring-cyan-neon focus:border-cyan-neon outline-none placeholder:text-slate-600 transition-all resize-none" placeholder="Input data packets..." rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-primary/10 border-2 border-primary text-primary font-mono font-bold tracking-[0.3em] uppercase rounded glow-border hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-3 active:scale-[0.98]" type="submit">
+                        SEND_SIGNAL
+                        <span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+</section>
+</main>
+<!-- Bottom Navigation (from components) -->
+<nav class="sticky bottom-0 z-50 flex gap-2 border-t border-primary/20 bg-background-dark px-4 pb-6 pt-3">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">chat_bubble</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+</a>
+</nav>
+<!-- Aesthetic Technical Accents -->
+<div class="fixed bottom-24 right-4 pointer-events-none opacity-20">
+<p class="font-mono text-[8px] text-cyan-neon vertical-text rotate-180 uppercase tracking-tighter" style="writing-mode: vertical-rl;">
+                ENCRYPT_AES_256 // BATCH_ID_4829 // KTK_PROTOCOLS
+            </p>
+</div>
+</div>
+</body></html>

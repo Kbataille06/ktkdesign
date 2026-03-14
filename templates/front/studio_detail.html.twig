@@ -27,7 +27,7 @@
         <!-- Image Principale / Cover -->
         <div class="mb-12 rounded-lg overflow-hidden glass-card p-2">
             {% if project.cover_image %}
-                <img src="/{{ project.cover_image }}" alt="{{ project.title }}" class="w-full object-cover rounded" style="max-height: 70vh;">
+                <img src="{{ project.cover_image }}" alt="{{ project.title }}" class="w-full object-cover rounded" style="max-height: 70vh;">
             {% else %}
                 <div class="bg-gray-900 w-full flex items-center justify-center text-gray-500 font-mono" style="height: 50vh;">
                     NO_COVER_IMAGE

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KTK Studio Portfolio Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#0df26c",
+          "background-light": "#f5f8f7",
+          "background-dark": "#070c14",
+        },
+        fontFamily: {
+          "display": ["Space Grotesk", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+      },
+    },
+  }
+</script>
+<style>
+  body {
+    background-color: theme('colors.background-dark');
+    background-image: 
+      linear-gradient(rgba(13, 242, 108, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13, 242, 108, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[1200px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-primary/20 px-4 md:px-10 py-4 bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-primary text-xl font-bold tracking-widest uppercase">KTK Designed</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium tracking-wider" href="#">ACCUEIL</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium tracking-wider" href="#">SERVICES</a>
+<a class="text-primary text-sm font-bold tracking-wider" href="#">&gt; STUDIO</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium tracking-wider" href="#">CONTACT</a>
+</nav>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded h-10 px-6 bg-primary text-background-dark text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors shadow-[0_0_15px_rgba(13,242,108,0.5)]">
+<span class="truncate">WhatsApp</span>
+</button>
+</div>
+<div class="md:hidden flex items-center">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</header>
+<div class="@container">
+<div class="@[480px]:p-4 my-8">
+<div class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 rounded-xl items-center justify-center p-8 relative overflow-hidden border border-primary/20 shadow-[0_0_30px_rgba(13,242,108,0.1)]" data-alt="Abstract cyber background texture" style='background-image: linear-gradient(rgba(7, 12, 20, 0.7) 0%, rgba(7, 12, 20, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCe1MxkGR-HyRMUiVxmDh91iBWxLtgyFhrrjIl3GkNUUaY-_DxxBTFe_NBtdZvNdFGrocAxe3nUNKvyMaXmG_kCkuCtjxOsnLoOVxg3i4n7ZVPKUcxm53DUa4Gk2tqFdCsCl45vMVOpH512qSRZjW-xq0i6xga3zi8fdMxW6mgytNHGBuCrVXp4FIVw9prd1h30o2Y5HypZ3JpbDeORa1_0bJECBvAtxxkEBcSgtchX9s30_3pBluaQJ9EYOMezcgwxMrAJZ7GsmIC-");'>
+<div class="absolute top-4 left-4 border border-primary/30 px-3 py-1 bg-background-dark/50 backdrop-blur">
+<p class="text-primary text-xs font-mono tracking-widest">ID_042 // SYS_ONLINE</p>
+</div>
+<div class="flex flex-col gap-4 text-center z-10">
+<h2 class="text-primary text-sm font-mono tracking-[0.2em] @[480px]:text-base">● MODULE_03 // WORKS</h2>
+<h1 class="text-slate-100 text-6xl font-black leading-tight tracking-[-0.033em] @[480px]:text-8xl drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]" style="text-shadow: 2px 0 0 rgba(255,0,0,0.5), -2px 0 0 rgba(0,255,255,0.5);">
+                      STUDIO
+                    </h1>
+<p class="text-slate-400 text-sm md:text-base max-w-lg mx-auto mt-4 font-mono">Exploring digital frontiers through cybernetic aesthetics and neon-infused designs.</p>
+</div>
+<div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-background-dark to-transparent"></div>
+</div>
+</div>
+</div>
+<div class="flex gap-4 p-4 flex-wrap justify-center border-b border-primary/10 pb-8 mb-8">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-primary bg-primary/10 px-6 shadow-[0_0_10px_rgba(13,242,108,0.2)]">
+<p class="text-primary text-sm font-bold tracking-widest uppercase">TOUT</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-slate-800 bg-background-dark px-6 hover:border-primary/50 transition-colors">
+<p class="text-slate-400 hover:text-slate-200 text-sm font-medium tracking-widest uppercase">BRANDING</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-slate-800 bg-background-dark px-6 hover:border-primary/50 transition-colors">
+<p class="text-slate-400 hover:text-slate-200 text-sm font-medium tracking-widest uppercase">3D</p>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-slate-800 bg-background-dark px-6 hover:border-primary/50 transition-colors">
+<p class="text-slate-400 hover:text-slate-200 text-sm font-medium tracking-widest uppercase">UI/UX</p>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+<!-- Project 01 -->
+<div class="group relative flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/5] overflow-hidden border border-slate-800 hover:border-primary/50 transition-all duration-300 bg-background-dark/50 backdrop-blur-sm">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Cyberpunk city street neon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDV-tf2nAdDORYK8bytoCvZUTE9CD7SF0w_-oPoMUDB4pP2Ygwv3g_-6u3IRSe78FFGjSHmEIusGpl2cbDeufTGy2UoYWG9jXNxjQZvxhuov2IuABk4ivcoIk-TU2-LgWavj0PF04P2zHjkKy7-YRu0d-CMNDB4jxyiMJheDUHc5rdya2VKHbp3Z9MHllUpIXthY-gvM3Yx0mGqMR00A5sZF6C5YimHnOJO_3tlcN1AxuKhsYaBhk4jRn5ClxpZ4KTkAlhGm6rcsVdQ");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent"></div>
+<div class="absolute top-4 right-4 text-xs font-mono text-cyan-400 border border-cyan-400/30 px-2 py-1 rounded bg-background-dark/80">BRANDING</div>
+<div class="relative z-10">
+<span class="text-primary text-lg font-mono mb-1 block">01_</span>
+<p class="text-slate-100 text-2xl font-bold leading-tight uppercase tracking-wider">Neon Genesis</p>
+<div class="w-8 h-1 bg-primary mt-4 group-hover:w-full transition-all duration-500"></div>
+</div>
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary m-2"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary m-2"></div>
+</div>
+<!-- Project 02 -->
+<div class="group relative flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/5] overflow-hidden border border-slate-800 hover:border-primary/50 transition-all duration-300 bg-background-dark/50 backdrop-blur-sm">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Abstract 3D rendering shapes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCfurhQcxsZPGFJJWCdWL5OJI_FbXWQMA5byf0oPFDDyMgu6TNUnvBahrOAcQeOXNOAKx8VXP2KPRF-NOZepvzdAqJ1VBSR1yAlJNHaXGG8uJ2GPop-GRhaQZx1ePnnkkhh1PGTbUFw8BCqZ0PhWKJnM-uKMS7BJrLRlWoYNFKRKnbGr1wZ_L4uZPquMChqCDF15xTxxuvnR_Fowak2UTp8RNz7s0owlTCaEOc8mC8K6jr0x5rakzsuw5_OYJPgf9pz1KHpjzln-E_h");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent"></div>
+<div class="absolute top-4 right-4 text-xs font-mono text-pink-400 border border-pink-400/30 px-2 py-1 rounded bg-background-dark/80">3D</div>
+<div class="relative z-10">
+<span class="text-primary text-lg font-mono mb-1 block">02_</span>
+<p class="text-slate-100 text-2xl font-bold leading-tight uppercase tracking-wider">Holo Construct</p>
+<div class="w-8 h-1 bg-primary mt-4 group-hover:w-full transition-all duration-500"></div>
+</div>
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary m-2"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary m-2"></div>
+</div>
+<!-- Project 03 -->
+<div class="group relative flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/5] overflow-hidden border border-slate-800 hover:border-primary/50 transition-all duration-300 bg-background-dark/50 backdrop-blur-sm">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Matrix code dropping screen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjwL3Aj3QROvdNxSVZkXGB1uMdcPMoeFr1ItdvHODaB-L86jEuf7_4uuXDBor0qkhjY-pI6RM6lmjogyO1e18M1U6zFnCvECAVtHQuInPoYTYJzJMa41uTHVmWHpJ9z8YnWKQfbIwcoFgscWtc_4RIk7tJgpTfu3OebOqr5HTax_d2-pjLxb8c_8j3o-Fr2N6a4i2YUgjYMq7053t5AQTtZujtSfA0txV51DLc3s95lw2HuqpywF2yxX4M1ObWFol-9Q5IsbA5EjM6");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent"></div>
+<div class="absolute top-4 right-4 text-xs font-mono text-blue-400 border border-blue-400/30 px-2 py-1 rounded bg-background-dark/80">UI/UX</div>
+<div class="relative z-10">
+<span class="text-primary text-lg font-mono mb-1 block">03_</span>
+<p class="text-slate-100 text-2xl font-bold leading-tight uppercase tracking-wider">System Override</p>
+<div class="w-8 h-1 bg-primary mt-4 group-hover:w-full transition-all duration-500"></div>
+</div>
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary m-2"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary m-2"></div>
+</div>
+<!-- Project 04 -->
+<div class="group relative flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/5] overflow-hidden border border-slate-800 hover:border-primary/50 transition-all duration-300 bg-background-dark/50 backdrop-blur-sm">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Abstract colorful light streaks" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhmoEc_qKXdbQ6ob9d2XYObOnsESv_Bf2BAiQKeAHmRtFmDl7bEZ2qV2Qs7ixR8A58IfP_DsVRZKmGCuEe5h4Wh4x057QiUVqnroG8Of0hbN54StN2_T-7Gwm-NvY61F_iC9g33IAJXXKU8bJevYLCaMzhLYcOSRj_fDFKLpPyLfIEsh8QxuA6NGIOmd6Bxl8-cwcKZtZxA7FI6hafLVy_FF1o8jEnCJ4_m2B_dqFBj1EVul90-ieCspSa7t229OyjCPuCSzTFUdso");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent"></div>
+<div class="absolute top-4 right-4 text-xs font-mono text-cyan-400 border border-cyan-400/30 px-2 py-1 rounded bg-background-dark/80">BRANDING</div>
+<div class="relative z-10">
+<span class="text-primary text-lg font-mono mb-1 block">04_</span>
+<p class="text-slate-100 text-2xl font-bold leading-tight uppercase tracking-wider">Cyber Flow</p>
+<div class="w-8 h-1 bg-primary mt-4 group-hover:w-full transition-all duration-500"></div>
+</div>
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary m-2"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary m-2"></div>
+</div>
+<!-- Project 05 -->
+<div class="group relative flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/5] overflow-hidden border border-slate-800 hover:border-primary/50 transition-all duration-300 bg-background-dark/50 backdrop-blur-sm">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Microchip circuit board macro" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDHx_ReISTGo2ALzSbpPNeFnybOP3BQTRogMqny6YMpkKsKKTVe1viNIsgv7x_Xkebv1kG8VCfcViuZEZUpHiDhqJVInEZBP1k_sXbqm3gQZyTuh4pk01vEwvVQXCfOeGOoXqtE-3GMD8EiebNooOUnJwuiwjpQdcHCe-1ssB4ryO_3FqxQg8O0Gm3i8OBgzyhhU43XFUfaq6Lfb0lgp4km63csJeBohU5Pt26WSuDTCr92G7SkrSFYM7CeRCenEBkgXVR37kK35f_");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent"></div>
+<div class="absolute top-4 right-4 text-xs font-mono text-pink-400 border border-pink-400/30 px-2 py-1 rounded bg-background-dark/80">3D</div>
+<div class="relative z-10">
+<span class="text-primary text-lg font-mono mb-1 block">05_</span>
+<p class="text-slate-100 text-2xl font-bold leading-tight uppercase tracking-wider">Hardware Sync</p>
+<div class="w-8 h-1 bg-primary mt-4 group-hover:w-full transition-all duration-500"></div>
+</div>
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary m-2"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary m-2"></div>
+</div>
+<!-- Project 06 -->
+<div class="group relative flex flex-col gap-3 rounded-xl justify-end p-6 aspect-[4/5] overflow-hidden border border-slate-800 hover:border-primary/50 transition-all duration-300 bg-background-dark/50 backdrop-blur-sm">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Code on dark screen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWgviJQps5coZP5V7lkqLK-w-FYrSODk6QibKOdOl1r6fZksCLEdwQVvvwgIeBro9KzvYeOfubzwj8fsmnLwEeXRPlCtjbToeQ9kLo80h9Roj2iNtyRDCpj-e6TnADnJ5ZbbU-G46XBDJICEgtX-jRlHsqflDVI9rcgdRMDM1QcdVFvroRJKd5GYb87x8jN6mOWO9qDorcDIOmo8WNPHIPQG_KidIV-teWtOdPcl-3c3CjT4xDwlsHlJJXKm21mA5uk-mq8BVq3AA9");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent"></div>
+<div class="absolute top-4 right-4 text-xs font-mono text-blue-400 border border-blue-400/30 px-2 py-1 rounded bg-background-dark/80">UI/UX</div>
+<div class="relative z-10">
+<span class="text-primary text-lg font-mono mb-1 block">06_</span>
+<p class="text-slate-100 text-2xl font-bold leading-tight uppercase tracking-wider">Terminal Interface</p>
+<div class="w-8 h-1 bg-primary mt-4 group-hover:w-full transition-all duration-500"></div>
+</div>
+<div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-primary m-2"></div>
+<div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-primary m-2"></div>
+</div>
+</div>
+<div class="@container my-20 px-4">
+<div class="flex flex-col justify-center items-center gap-8 px-8 py-16 @[480px]:gap-10 @[480px]:px-12 @[480px]:py-24 rounded-2xl bg-gradient-to-b from-slate-900/50 to-background-dark border border-primary/20 shadow-[0_0_40px_rgba(13,242,108,0.05)] backdrop-blur-lg relative overflow-hidden">
+<div class="absolute top-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<div class="flex flex-col gap-4 text-center z-10">
+<span class="text-primary font-mono text-sm tracking-[0.3em] uppercase">INITIATE_SEQUENCE</span>
+<h2 class="text-slate-100 tracking-[-0.02em] text-[40px] font-black leading-tight @[480px]:text-6xl max-w-[800px] uppercase">
+                    UN PROJET EN TÊTE ?
+                  </h2>
+</div>
+<div class="flex flex-1 justify-center z-10 w-full">
+<div class="flex flex-col sm:flex-row gap-4 w-full max-w-[600px] justify-center mt-6">
+<button class="flex h-14 cursor-pointer items-center justify-center rounded bg-primary text-background-dark text-base font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors shadow-[0_0_20px_rgba(13,242,108,0.4)] flex-1">
+<span class="truncate">DÉMARRER UNE COLLAB</span>
+</button>
+<button class="flex h-14 cursor-pointer items-center justify-center rounded border border-primary/50 bg-background-dark text-primary text-base font-bold tracking-widest uppercase hover:bg-primary/10 transition-colors flex-1">
+<span class="truncate">VOIR LES SERVICES</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<footer class="border-t border-slate-800 py-8 px-10 mt-10">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">location_on</span>
+<p class="text-slate-400 font-mono text-xs tracking-widest uppercase">BASÉ À DOLE, 39</p>
+</div>
+<div class="flex items-center gap-2 animate-pulse">
+<p class="text-primary font-mono text-xs tracking-widest uppercase">SCROLL POUR EXPLORER</p>
+<span class="material-symbols-outlined text-primary text-sm">arrow_downward</span>
+</div>
+<div class="text-slate-500 font-mono text-xs tracking-widest">
+      © 2024 KTK_DESIGNED
+    </div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</div>
+</body></html>

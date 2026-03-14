@@ -8,7 +8,7 @@
 ## 2. Plan du Site Actuel
 * [x] `home.html.twig` - Page d'accueil avec héros et travaux récents.
 * [x] `expertises.html.twig` - Les expertises du studio.
-* [x] `studio.html.twig` - Présentation du studio.
+* [x] `studio.html.twig` - Portfolio complet refondu (glassmorphism, filtres, GSAP, CTA).
 * [x] `about.html.twig` - À propos.
 * [x] `blog.html.twig` - Le blog.
 

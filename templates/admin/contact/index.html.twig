@@ -1,0 +1,161 @@
+{% extends "admin/layout.html.twig" %}
+
+{% block title %}Journal_Logs // MESSAGERIE{% endblock %}
+
+{% block header_actions %}
+<span class="px-2 py-1 bg-primary/20 border border-primary/50 text-white animate-pulse mr-4">
+    SYSTEM MAIL: ONLINE
+</span>
+<a href="/admin/contact" class="btn-cyber text-xs bg-primary/10 border border-primary text-primary px-3 py-1 hover:bg-primary hover:text-white inline-flex items-center gap-2">
+    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+    RAFRAICHIR
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h1 class="font-display text-2xl md:text-3xl font-bold uppercase tracking-wide text-white">CENTRE DE TRANSMISSIONS</h1>
+        <p class="font-mono text-primary text-xs md:text-sm mt-1">// INTERCEPTED_COMMUNICATIONS // SECURE</p>
+    </div>
+</div>
+
+{% if GET.saved %}
+<div class="mb-6 p-4 border border-success/50 bg-success/10 text-success font-mono text-xs flex items-center gap-3">
+    <span class="w-2 h-2 rounded-full bg-success animate-pulse block"></span>
+    Paramètres enregistrés avec succès.
+</div>
+{% endif %}
+{% if GET.deleted %}
+<div class="mb-6 p-4 border border-danger/50 bg-danger/10 text-danger font-mono text-xs flex items-center gap-3">
+    <span class="w-2 h-2 rounded-full bg-danger animate-pulse block"></span>
+    Transmission supprimée de la base de données.
+</div>
+{% endif %}
+
+<!-- Bloc Paramètres -->
+<div class="glass-panel p-6 mb-8 relative group overflow-hidden border-t-2 border-t-accent">
+    <div class="absolute inset-0 bg-accent/5 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 pointer-events-none"></div>
+    <div class="relative z-10">
+        <h2 class="font-mono text-accent text-sm tracking-widest uppercase mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            TARGET_DESTINATION [Email Notification]
+        </h2>
+        
+        <form action="/admin/contact/settings" method="POST" class="flex flex-col sm:flex-row gap-4 items-end">
+            <div class="flex-1 w-full">
+                <label for="contact_email" class="block text-slate-400 text-xs font-mono mb-2">Adresse de réception webmail</label>
+                <input type="email" id="contact_email" name="contact_email" value="{{ contact_email }}" required
+                    class="cyber-input w-full px-4 py-2 rounded text-sm placeholder:text-slate-600 focus:border-accent" placeholder="contact@domaine.com">
+            </div>
+            <button type="submit" class="btn-cyber bg-accent/20 border border-accent text-accent hover:bg-accent hover:text-white px-6 py-2 rounded text-sm whitespace-nowrap w-full sm:w-auto">
+                SAUVEGARDER
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Liste des Messages -->
+<div class="glass-panel overflow-hidden border border-panel-border relative">
+    <div class="corner-marker corner-tl"></div>
+    <div class="corner-marker corner-br"></div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-left font-mono text-sm whitespace-nowrap">
+            <thead class="bg-primary/10 border-b border-primary/30 text-xs text-slate-400 tracking-wider">
+                <tr>
+                    <th class="px-6 py-4 font-normal">STATUS</th>
+                    <th class="px-6 py-4 font-normal">DATE_TIME</th>
+                    <th class="px-6 py-4 font-normal">IDENTIFIANT</th>
+                    <th class="px-6 py-4 font-normal">EMAIL_SRC</th>
+                    <th class="px-6 py-4 font-normal">MESSAGE_DATA</th>
+                    <th class="px-6 py-4 font-normal text-right">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/50">
+                {% for msg in messages %}
+                <tr class="hover:bg-slate-800/30 transition-colors group {% if msg.is_read == 0 %}bg-primary/5 border-l-2 border-l-primary{% endif %}">
+                    <td class="px-6 py-4">
+                        {% if msg.is_read == 0 %}
+                            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-[10px] bg-primary/20 text-primary border border-primary/30">
+                                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                NEW
+                            </span>
+                        {% else %}
+                            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded text-[10px] text-slate-500 border border-slate-700">
+                                READ
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 text-slate-300">{{ msg.created_at|date("d.m.Y H:i\\s") }}</td>
+                    <td class="px-6 py-4 text-white font-bold">{{ msg.name }}</td>
+                    <td class="px-6 py-4 text-secondary">{{ msg.email }}</td>
+                    
+                    <td class="px-6 py-4 text-slate-400 max-w-[200px] truncate" title="{{ msg.message }}">
+                        {{ msg.message }}
+                    </td>
+                    
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                            
+                            <!-- Boutons de lecture / Message (Ouvre un modal pure CSS ou simple toggle visuel) -->
+                            <button onclick="document.getElementById('modal-{{ msg.id }}').classList.remove('hidden')" class="btn-cyber text-xs bg-slate-800 border border-slate-600 px-3 py-1 text-slate-300 hover:text-white hover:border-white">
+                                LIRE
+                            </button>
+                            
+                            <!-- Lu / Non-Lu -->
+                            {% if msg.is_read == 0 %}
+                            <a href="/admin/contact/read/{{ msg.id }}" class="btn-cyber text-xs border border-primary text-primary px-3 py-1 hover:bg-primary hover:text-white" title="Marquer comme lu">
+                                VÉRIFIÉ
+                            </a>
+                            {% endif %}
+                            
+                            <a href="/admin/contact/delete/{{ msg.id }}" onclick="return confirm('Détruire la transmission ?')" class="btn-cyber text-xs border border-danger/50 text-danger px-3 py-1 hover:bg-danger hover:text-white" title="Supprimer">
+                                X
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="px-6 py-12 text-center text-slate-500 italic">
+                        <div class="flex flex-col items-center justify-center gap-2">
+                            <span class="text-xs tracking-widest animate-pulse">NO_DATA_LOG_FOUND</span>
+                            <span class="text-[10px]">La base de communication est vide.</span>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modales de lecture (pure CSS) -->
+{% for msg in messages %}
+<div id="modal-{{ msg.id }}" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-2xl relative border-t-2 {% if msg.is_read == 0 %}border-primary{% else %}border-slate-500{% endif %}">
+        <div class="p-6 border-b border-panel-border flex justify-between items-center bg-bg-main/80">
+            <div>
+                <span class="text-[10px] text-slate-400 font-mono tracking-widest uppercase">INTERCEPTED_DATA_PACKET #{{ msg.id }}</span>
+                <h3 class="text-lg font-bold text-white mt-1">{{ msg.name }} <span class="text-secondary text-sm font-normal ml-2">&lt;{{ msg.email }}&gt;</span></h3>
+            </div>
+            <button onclick="document.getElementById('modal-{{ msg.id }}').classList.add('hidden')" class="text-slate-400 hover:text-white text-2xl font-mono leading-none">&times;</button>
+        </div>
+        
+        <div class="p-8 text-slate-200 font-sans leading-relaxed min-h-[150px] max-h-[60vh] overflow-y-auto whitespace-pre-wrap bg-bg-panel/50">{{ msg.message }}</div>
+        
+        <div class="p-4 border-t border-panel-border bg-bg-main/80 flex justify-between items-center text-xs font-mono text-slate-500">
+            <span>DATE: {{ msg.created_at }}</span>
+            <div class="flex gap-4">
+                {% if msg.is_read == 0 %}
+                <a href="/admin/contact/read/{{ msg.id }}" class="text-primary hover:text-white">[_MARK_AS_READ_]</a>
+                {% endif %}
+                <button onclick="document.getElementById('modal-{{ msg.id }}').classList.add('hidden')" class="text-slate-400 hover:text-white">[_CLOSE_]</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

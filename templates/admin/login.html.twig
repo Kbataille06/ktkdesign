@@ -1,98 +1,59 @@
 {% extends "admin/layout.html.twig" %}
 
-{% block title %}Connexion - KTK Admin{% endblock %}
-
-{% block stylesheets %}
-<style>
-    body {
-        align-items: center;
-        justify-content: center;
-    }
-    .main-content {
-        flex-grow: 0;
-        width: 100%;
-        max-width: 400px;
-    }
-    .login-box {
-        background-color: var(--bg-panel);
-        border: 1px solid var(--accent);
-        border-radius: 8px;
-        padding: 2.5rem;
-        box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
-    }
-    .login-header {
-        text-align: center;
-        margin-bottom: 2rem;
-        font-family: 'JetBrains Mono', monospace;
-    }
-    .login-header h1 {
-        color: var(--accent);
-        letter-spacing: 2px;
-        margin: 0;
-    }
-    .form-group {
-        margin-bottom: 1.5rem;
-    }
-    .form-group label {
-        display: block;
-        margin-bottom: 0.5rem;
-        color: var(--text-muted);
-        font-size: 0.875rem;
-    }
-    .form-control {
-        width: 100%;
-        padding: 0.75rem;
-        background-color: rgba(0,0,0,0.2);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        color: white;
-        font-family: inherit;
-    }
-    .form-control:focus {
-        outline: none;
-        border-color: var(--accent);
-    }
-    .btn-block {
-        width: 100%;
-        padding: 0.875rem;
-        font-weight: 600;
-        letter-spacing: 1px;
-    }
-    .error-msg {
-        background-color: rgba(239, 68, 68, 0.1);
-        color: var(--danger);
-        padding: 0.75rem;
-        border-radius: 4px;
-        margin-bottom: 1.5rem;
-        font-size: 0.875rem;
-        border: 1px solid rgba(239, 68, 68, 0.2);
-    }
-</style>
-{% endblock %}
+{% block title %}Connexion // KTK_SYSTEM{% endblock %}
 
 {% block content %}
-<div class="login-box">
-    <div class="login-header">
-        <h1>KTK_SYSTEM</h1>
-        <p style="color:var(--text-muted); font-size:0.75rem; margin-top:0.5rem;">ACCÈS AUTORISÉ UNIQUEMENT</p>
-    </div>
-    
-    {% if error %}
-        <div class="error-msg">{{ error }}</div>
-    {% endif %}
+<div class="h-full flex items-center justify-center min-h-[80vh]">
+    <div class="w-full max-w-md">
+        
+        <div class="glass-panel p-8 sm:p-10 relative overflow-hidden">
+            <!-- Corner Markers -->
+            <div class="corner-marker corner-tl"></div>
+            <div class="corner-marker corner-br"></div>
+            
+            <!-- Header -->
+            <div class="text-center mb-8 relative z-10">
+                <h1 class="font-heading text-5xl tracking-wider text-white mb-2" style="text-shadow: 0 0 10px rgba(59,130,246,0.5);">
+                    KTK<span class="text-primary">_</span>SYSTEM
+                </h1>
+                <p class="font-mono text-[10px] text-primary tracking-[0.2em] border border-primary/30 inline-block px-3 py-1 bg-primary/10">
+                    AUTHORIZATION REQUIRED
+                </p>
+            </div>
+            
+            {% if error %}
+            <div class="bg-danger/10 border border-danger/30 text-danger px-4 py-3 rounded text-sm font-mono mb-6 backdrop-blur flex gap-2 items-center">
+                <span class="block w-2 h-2 bg-danger rotate-45"></span>
+                {{ error }}
+            </div>
+            {% endif %}
 
-    <form method="post" action="/admin/login">
-        <div class="form-group">
-            <label for="username">Identifiant</label>
-            <input type="text" id="username" name="username" class="form-control" required autocomplete="username" autofocus>
+            <!-- Form -->
+            <form method="post" action="/admin/login" class="space-y-6 relative z-10">
+                <div>
+                    <label for="username" class="block font-mono text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Identifiant</label>
+                    <input type="text" id="username" name="username" required autocomplete="username" autofocus
+                           class="cyber-input w-full px-4 py-3 text-sm focus:ring-0 placeholder-slate-600" 
+                           placeholder="admin_id">
+                </div>
+                
+                <div>
+                    <label for="password" class="block font-mono text-xs text-slate-400 mb-2 uppercase tracking-widest">>> Phase Passkey</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password"
+                           class="cyber-input w-full px-4 py-3 text-sm focus:ring-0 placeholder-slate-600" 
+                           placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="btn-cyber w-full bg-primary/20 hover:bg-primary text-white border border-primary py-3 text-sm flex justify-center items-center gap-2 group">
+                    <span class="group-hover:tracking-widest transition-all duration-300">INITIALISER CONNEXION</span>
+                    <span class="opacity-50 group-hover:opacity-100 transition-opacity">→</span>
+                </button>
+            </form>
+            
+            <!-- Decorative elements -->
+            <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
         </div>
         
-        <div class="form-group">
-            <label for="password">Mot de passe</label>
-            <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password">
-        </div>
-        
-        <button type="submit" class="btn btn-block">CONNEXION SYSTEM</button>
-    </form>
+    </div>
 </div>
 {% endblock %}
